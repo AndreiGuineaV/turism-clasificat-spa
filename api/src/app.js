@@ -14,7 +14,7 @@ export function createApp({
   const app = express();
 
   app.disable('x-powered-by');
-  app.use(cors({ origin: corsOrigin }));
+  app.use(cors({ origin: [corsOrigin] }));
   if (enableLogging) {
     app.use(morgan(nodeEnv === 'production' ? 'combined' : 'dev'));
   }
