@@ -4,7 +4,7 @@ artifact: pr
 branch: express-api-setup
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/AndreiGuineaV/turism-clasificat-spa/pull/1
 ---
 
 # feat(api): scaffold Express 5 REST API with health endpoint and test suite
