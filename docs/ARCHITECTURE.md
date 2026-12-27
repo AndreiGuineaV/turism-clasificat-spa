@@ -9,7 +9,7 @@
 | Component | Location | Responsibility |
 | --- | --- | --- |
 | Vue 3 SPA | `web/` | Responsive Vuetify 3 UI, voucher/classification lookup, benefits vs. drawbacks comparison, CRUD forms, client validation, Pinia state, Vue Router guards, Firebase Auth login |
-| Express REST API | `api/` | REST endpoints for `classificationTypes` and `accommodations`, payload validation, Firebase ID token verification, HTTP status codes, centralized error handling, logging |
+| Express REST API | `api/` (`src/app.js`, `src/server.js`, `src/config/env.js`, `src/routes/`, `src/middleware/`) | Express 5 ESM app factory (`createApp`) separated from `server.js`, env config validation, `GET /api/health`, restricted CORS, `100kb` JSON cap, `morgan` logging, centralized JSON error handling; domain endpoints and auth middleware added in later tasks |
 | Firestore Access Module | `api/src/config/firestore.js` | Initializes Firebase Admin SDK and exports the Firestore `db` instance and Auth verifier |
 | Firestore Security Rules | `firestore.rules` | Production-mode rules blocking all direct browser reads/writes to Firestore (`allow read, write: if false;`) |
 | Seed Script | `api/scripts/seed.js` | Populates Firestore with realistic Romanian classification types and accommodations using `@faker-js/faker` |
@@ -45,3 +45,5 @@ Data is modeled in NoSQL style around application read queries: each `accommodat
 | D4 | Reject deletion of a `classificationType` that still has accommodations with `409 Conflict` | Prevents accidental data loss of linked accommodations while keeping API semantics explicit; alternative: cascade-delete all accommodations in a batch | initial-setup |
 | D5 | Firebase Authentication in `web/` paired with Firebase Admin ID token verification middleware (`requireAuth`) in `api/` | Industry-standard, stateless authentication integrated with Firebase without managing custom password hashing; alternatives: custom JWT + bcrypt, Express sessions | initial-setup |
 | D6 | Automated testing with built-in `node:test` (`api/`) and Vitest (`web/`) plus ESLint in both packages | Zero-config native Node test runner for Express and first-class Vite/Vue test runner for frontend; alternatives: Jest, Mocha | initial-setup |
+| D7 | Express `5.3.0` (`createApp` factory separate from `server.js`) with `morgan` request logging, `cors({ origin: [corsOrigin] })`, `100kb` JSON limit, and `x-powered-by` disabled | Native async error forwarding to centralized `errorHandler`, clean ephemeral-port testing, human-readable logs, and dynamic CORS header omission for disallowed origins per `SEC-5`; alternatives: Express 4, `pino-http`, `helmet` | `express-api-setup` |
+| D8 | Node.js native `--env-file-if-exists=.env` and `--watch` flags in `api/package.json` scripts | Zero extra runtime/dev dependencies and safe shell-env precedence on Node `>= 22`; alternatives: `dotenv`, `nodemon` | `express-api-setup` |

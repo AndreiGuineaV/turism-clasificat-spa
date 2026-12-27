@@ -7,8 +7,7 @@
 | Feature | Interface | Since |
 | --- | --- | --- |
 | Project workflow, architecture, roadmap, and standards | `AGENTS.md`, `docs/` | initial setup |
-
-*(Features will be added automatically by `task-doc-updates` as each roadmap increment is completed.)*
+| Express 5 REST API scaffold, health endpoint, CORS/JSON/logging middleware, and isolated test suite | `GET /api/health`, `api/` | `express-api-setup` |
 
 ## Requirements
 
@@ -25,11 +24,11 @@ npm --prefix api ci
 npm --prefix web ci
 ```
 
-Copy the environment templates (added during initial setup tasks) and fill in local credentials:
+Copy the environment templates and fill in local credentials when needed:
 
-- `api/.env` (from `api/.env.example`)
-- `web/.env` (from `web/.env.example`)
-- Local Firebase Admin SDK service account key JSON (referenced by `GOOGLE_APPLICATION_CREDENTIALS` in `api/.env`, never committed)
+- `api/.env` (optional for `express-api-setup`; copy from `api/.env.example`, loaded automatically via Node `--env-file-if-exists=.env`)
+- `web/.env` (from `web/.env.example`, added in `vue-app-setup`)
+- Local Firebase Admin SDK service account key JSON (referenced by `GOOGLE_APPLICATION_CREDENTIALS` in `api/.env`, required starting in `firestore-connection`, never committed)
 
 ## Configuration
 
@@ -37,7 +36,7 @@ Copy the environment templates (added during initial setup tasks) and fill in lo
 | --- | --- | --- |
 | `PORT` (`api/.env`) | Port for the Express REST API | `3000` |
 | `CORS_ORIGIN` (`api/.env`) | Allowed frontend origin for CORS | `http://localhost:5173` |
-| `GOOGLE_APPLICATION_CREDENTIALS` (`api/.env`) | Path to local Firebase Admin service account JSON | *(required)* |
+| `GOOGLE_APPLICATION_CREDENTIALS` (`api/.env`) | Path to local Firebase Admin service account JSON | *(required from `firestore-connection`)* |
 | `VITE_API_BASE_URL` (`web/.env`) | Base URL for API calls from Vue (proxied in dev) | `/api` |
 | `VITE_FIREBASE_API_KEY` (`web/.env`) | Firebase Web SDK API key (for Authentication only) | *(required)* |
 | `VITE_FIREBASE_AUTH_DOMAIN` (`web/.env`) | Firebase Authentication domain | *(required)* |
