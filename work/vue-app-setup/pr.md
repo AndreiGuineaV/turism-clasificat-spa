@@ -4,7 +4,7 @@ artifact: pr
 branch: vue-app-setup
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/AndreiGuineaV/turism-clasificat-spa/pull/2
 ---
 
 # feat(web): scaffold Vue 3 + Vuetify 3 SPA with Vite proxy and Vitest suite
