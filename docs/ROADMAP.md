@@ -5,7 +5,7 @@ The order follows the mandatory development stages, followed by the selected bon
 
 | # | Slug | Increment | Status | Pull request |
 | --- | --- | --- | --- | --- |
-| 1 | `express-api-setup` | Express API scaffold in `api/`: app structure, JSON/CORS/logging middleware, env config, health route, ESLint, and `node:test` setup | planned | |
+| 1 | `express-api-setup` | Express API scaffold in `api/`: app structure, JSON/CORS/logging middleware, env config, health route, ESLint, and `node:test` setup | done | [#1](https://github.com/AndreiGuineaV/turism-clasificat-spa/pull/1) |
 | 2 | `vue-app-setup` | Vue 3 SPA scaffold in `web/` via `create-vue` with Vue Router, Pinia, Vuetify 3 responsive layout shell, Vite `/api` proxy, ESLint, and Vitest setup | planned | |
 | 3 | `firestore-connection` | Firebase Admin SDK connection module in `api/`, production-mode `firestore.rules`, and Firestore connectivity check | planned | |
 | 4 | `read-api-endpoints` | Public REST GET endpoints for `classification-types` and `accommodations` (list, detail, voucher eligibility, county, and certificate filters) with tests | planned | |
